@@ -1,0 +1,2990 @@
+module.account-setup.data.aws_elb_service_account.main: Reading...
+module.app_1_alb.data.aws_partition.current[0]: Reading...
+data.aws_availability_zones.available: Reading...
+module.vpc.data.aws_iam_policy_document.vpc_flow_log_cloudwatch[0]: Reading...
+module.vpc.module.vpc_endpoints.data.aws_region.current: Reading...
+module.account-setup.data.aws_caller_identity.current: Reading...
+module.account-setup.data.aws_elb_service_account.main: Read complete after 0s [id=797873946194]
+module.app_1_alb.data.aws_partition.current[0]: Read complete after 0s [id=aws]
+module.management_instance.data.aws_iam_policy.AmazonSSMManagedInstanceCore: Reading...
+module.vpc.module.vpc_endpoints.data.aws_region.current: Read complete after 0s [id=us-west-2]
+module.vpc.data.aws_iam_policy_document.vpc_flow_log_cloudwatch[0]: Read complete after 0s [id=2053943846]
+data.aws_ami.linux_ami: Reading...
+module.app_1_asg.data.aws_partition.current: Reading...
+module.management_instance.data.aws_ec2_instance_type.this: Reading...
+module.app_1_asg.data.aws_partition.current: Read complete after 0s [id=aws]
+module.vpc.data.aws_iam_policy_document.flow_log_cloudwatch_assume_role[0]: Reading...
+data.aws_caller_identity.current: Reading...
+module.vpc.data.aws_iam_policy_document.flow_log_cloudwatch_assume_role[0]: Read complete after 0s [id=1021377347]
+module.vpc.data.aws_region.current: Reading...
+module.vpc.data.aws_region.current: Read complete after 0s [id=us-west-2]
+module.account-setup.data.aws_partition.current: Reading...
+module.account-setup.data.aws_partition.current: Read complete after 0s [id=aws]
+module.account-setup.data.aws_iam_policy_document.kms_base_and_sharing_permissions: Reading...
+module.account-setup.data.aws_iam_policy_document.kms_base_and_sharing_permissions: Read complete after 0s [id=2735686261]
+module.account-setup.data.aws_iam_policy_document.s3_accesslogs_bucket_policy: Reading...
+module.account-setup.data.aws_iam_policy_document.default_key_policy: Reading...
+module.account-setup.data.aws_iam_policy_document.elb_accesslogs_bucket_policy: Reading...
+module.account-setup.data.aws_iam_policy_document.default_key_policy: Read complete after 0s [id=2704951365]
+module.account-setup.data.aws_iam_policy_document.s3_accesslogs_bucket_policy: Read complete after 0s [id=305508121]
+module.account-setup.data.aws_iam_policy_document.elb_accesslogs_bucket_policy: Read complete after 0s [id=4289352123]
+module.account-setup.data.aws_caller_identity.current: Read complete after 0s [id=649952650143]
+module.account-setup.data.aws_iam_policy_document.secrets_manager_key[0]: Reading...
+module.account-setup.data.aws_iam_policy_document.secrets_manager_key[0]: Read complete after 0s [id=2735686261]
+module.account-setup.data.aws_iam_policy_document.ebs_key[0]: Reading...
+module.account-setup.data.aws_iam_policy_document.config_key[0]: Reading...
+module.account-setup.data.aws_iam_policy_document.sns_key[0]: Reading...
+module.account-setup.data.aws_iam_policy_document.ecr_kms_policy[0]: Reading...
+module.account-setup.data.aws_iam_policy_document.cloudwatch_key[0]: Reading...
+module.account-setup.data.aws_iam_policy_document.sns_key[0]: Read complete after 0s [id=2735686261]
+module.account-setup.data.aws_iam_policy_document.ebs_key[0]: Read complete after 0s [id=490352892]
+module.account-setup.data.aws_iam_policy_document.config_key[0]: Read complete after 0s [id=560983527]
+module.account-setup.data.aws_iam_policy_document.ecr_kms_policy[0]: Read complete after 0s [id=4065309013]
+module.account-setup.data.aws_iam_policy_document.cloudwatch_key[0]: Read complete after 0s [id=2078870379]
+module.account-setup.data.aws_iam_policy_document.sqs_key[0]: Reading...
+module.account-setup.data.aws_iam_policy_document.s3_key[0]: Reading...
+module.account-setup.data.aws_iam_policy_document.sqs_key[0]: Read complete after 0s [id=815866138]
+module.account-setup.data.aws_iam_policy_document.s3_key[0]: Read complete after 0s [id=2078870379]
+data.aws_caller_identity.current: Read complete after 0s [id=649952650143]
+module.management_instance.data.aws_ec2_instance_type.this: Read complete after 0s [id=t2.micro]
+data.aws_availability_zones.available: Read complete after 0s [id=us-west-2]
+data.aws_ami.linux_ami: Read complete after 1s [id=ami-0794771afcf01a21f]
+module.management_instance.data.aws_iam_policy.AmazonSSMManagedInstanceCore: Read complete after 3s [id=arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # data.aws_subnets.application_subnet will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_subnets" "application_subnet" {
+      + id     = (known after apply)
+      + ids    = (known after apply)
+      + region = (known after apply)
+      + tags   = (known after apply)
+
+      + filter {
+          + name   = "cidr-block"
+          + values = [
+              + "10.1.0.0/24",
+            ]
+        }
+      + filter {
+          + name   = "vpc-id"
+          + values = [
+              + (known after apply),
+            ]
+        }
+    }
+
+  # data.aws_subnets.management_subnet will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_subnets" "management_subnet" {
+      + id     = (known after apply)
+      + ids    = (known after apply)
+      + region = (known after apply)
+      + tags   = (known after apply)
+
+      + filter {
+          + name   = "cidr-block"
+          + values = [
+              + "10.1.1.0/24",
+            ]
+        }
+      + filter {
+          + name   = "vpc-id"
+          + values = [
+              + (known after apply),
+            ]
+        }
+    }
+
+  # aws_key_pair.management_key_pair will be created
+  + resource "aws_key_pair" "management_key_pair" {
+      + arn             = (known after apply)
+      + fingerprint     = (known after apply)
+      + id              = (known after apply)
+      + key_name        = "coalfire-challenge"
+      + key_name_prefix = (known after apply)
+      + key_pair_id     = (known after apply)
+      + key_type        = (known after apply)
+      + public_key      = (known after apply)
+      + region          = "us-west-2"
+      + tags_all        = (known after apply)
+    }
+
+  # local_sensitive_file.ssh_private_key_pem will be created
+  + resource "local_sensitive_file" "ssh_private_key_pem" {
+      + content              = (sensitive value)
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0700"
+      + file_permission      = "0600"
+      + filename             = "./.generated/coalfire-challenge.pem"
+      + id                   = (known after apply)
+    }
+
+  # tls_private_key.ssh will be created
+  + resource "tls_private_key" "ssh" {
+      + algorithm                     = "ED25519"
+      + ecdsa_curve                   = "P224"
+      + id                            = (known after apply)
+      + private_key_openssh           = (sensitive value)
+      + private_key_pem               = (sensitive value)
+      + private_key_pem_pkcs8         = (sensitive value)
+      + public_key_fingerprint_md5    = (known after apply)
+      + public_key_fingerprint_sha256 = (known after apply)
+      + public_key_openssh            = (known after apply)
+      + public_key_pem                = (known after apply)
+      + rsa_bits                      = 2048
+    }
+
+  # module.account-setup.data.aws_iam_policy_document.s3_config_bucket_policy_doc[0] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "s3_config_bucket_policy_doc" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "s3:GetBucketAcl",
+              + "s3:GetBucketLocation",
+              + "s3:GetObject",
+              + "s3:GetObjectVersion",
+              + "s3:PutObject",
+              + "s3:PutObjectTagging",
+            ]
+          + effect    = "Allow"
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "AllowConfigCrossAccountAccess"
+
+          + principals {
+              + identifiers = []
+              + type        = "AWS"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "s3:GetBucketAcl",
+              + "s3:ListBucket",
+            ]
+          + effect    = "Allow"
+          + resources = [
+              + (known after apply),
+            ]
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "649952650143",
+                ]
+              + variable = "aws:SourceAccount"
+            }
+
+          + principals {
+              + identifiers = [
+                  + "config.amazonaws.com",
+                ]
+              + type        = "Service"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "s3:PutObject",
+            ]
+          + effect    = "Allow"
+          + resources = [
+              + (known after apply),
+            ]
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "649952650143",
+                ]
+              + variable = "aws:SourceAccount"
+            }
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "bucket-owner-full-control",
+                ]
+              + variable = "s3:x-amz-acl"
+            }
+
+          + principals {
+              + identifiers = [
+                  + "config.amazonaws.com",
+                ]
+              + type        = "Service"
+            }
+        }
+    }
+
+  # module.account-setup.data.aws_iam_policy_document.s3_config_conformance_pack_bucket_policy_doc[0] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "s3_config_conformance_pack_bucket_policy_doc" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "s3:GetBucketAcl",
+              + "s3:GetBucketLocation",
+              + "s3:GetObject",
+              + "s3:GetObjectVersion",
+              + "s3:PutObject",
+              + "s3:PutObjectTagging",
+            ]
+          + effect    = "Allow"
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "AllowConfigCrossAccountAccess"
+
+          + principals {
+              + identifiers = []
+              + type        = "AWS"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "s3:GetBucketAcl",
+              + "s3:ListBucket",
+            ]
+          + effect    = "Allow"
+          + resources = [
+              + (known after apply),
+            ]
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "649952650143",
+                ]
+              + variable = "aws:SourceAccount"
+            }
+
+          + principals {
+              + identifiers = [
+                  + "config.amazonaws.com",
+                ]
+              + type        = "Service"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "s3:PutObject",
+            ]
+          + effect    = "Allow"
+          + resources = [
+              + (known after apply),
+            ]
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "649952650143",
+                ]
+              + variable = "aws:SourceAccount"
+            }
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "bucket-owner-full-control",
+                ]
+              + variable = "s3:x-amz-acl"
+            }
+
+          + principals {
+              + identifiers = [
+                  + "config.amazonaws.com",
+                ]
+              + type        = "Service"
+            }
+        }
+    }
+
+  # module.account-setup.aws_iam_service_linked_role.autoscale[0] will be created
+  + resource "aws_iam_service_linked_role" "autoscale" {
+      + arn              = (known after apply)
+      + aws_service_name = "autoscaling.amazonaws.com"
+      + create_date      = (known after apply)
+      + id               = (known after apply)
+      + name             = (known after apply)
+      + path             = (known after apply)
+      + tags_all         = (known after apply)
+      + unique_id        = (known after apply)
+    }
+
+  # module.account-setup.aws_key_pair.generated_key will be created
+  + resource "aws_key_pair" "generated_key" {
+      + arn             = (known after apply)
+      + fingerprint     = (known after apply)
+      + id              = (known after apply)
+      + key_name        = "fedramp-mgmt-gov-key"
+      + key_name_prefix = (known after apply)
+      + key_pair_id     = (known after apply)
+      + key_type        = (known after apply)
+      + public_key      = (known after apply)
+      + region          = "us-west-2"
+      + tags_all        = (known after apply)
+    }
+
+  # module.account-setup.aws_s3_bucket_policy.config_bucket_policy[0] will be created
+  + resource "aws_s3_bucket_policy" "config_bucket_policy" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = (known after apply)
+      + region = "us-west-2"
+    }
+
+  # module.account-setup.aws_s3_bucket_policy.conformance_pack_bucket_policy[0] will be created
+  + resource "aws_s3_bucket_policy" "conformance_pack_bucket_policy" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = (known after apply)
+      + region = "us-west-2"
+    }
+
+  # module.account-setup.aws_secretsmanager_secret.keypair_secret will be created
+  + resource "aws_secretsmanager_secret" "keypair_secret" {
+      + arn                            = (known after apply)
+      + force_overwrite_replica_secret = false
+      + id                             = (known after apply)
+      + kms_key_id                     = (known after apply)
+      + name                           = "/management/fedramp-mgmt-gov/ec2-key-pair"
+      + name_prefix                    = (known after apply)
+      + policy                         = (known after apply)
+      + recovery_window_in_days        = 30
+      + region                         = "us-west-2"
+      + tags_all                       = (known after apply)
+
+      + replica (known after apply)
+    }
+
+  # module.account-setup.aws_secretsmanager_secret_version.keypair_secret_version will be created
+  + resource "aws_secretsmanager_secret_version" "keypair_secret_version" {
+      + arn                  = (known after apply)
+      + has_secret_string_wo = (known after apply)
+      + id                   = (known after apply)
+      + region               = "us-west-2"
+      + secret_id            = (known after apply)
+      + secret_string        = (sensitive value)
+      + secret_string_wo     = (write-only attribute)
+      + version_id           = (known after apply)
+      + version_stages       = (known after apply)
+    }
+
+  # module.account-setup.tls_private_key.ssh_key will be created
+  + resource "tls_private_key" "ssh_key" {
+      + algorithm                     = "RSA"
+      + ecdsa_curve                   = "P224"
+      + id                            = (known after apply)
+      + private_key_openssh           = (sensitive value)
+      + private_key_pem               = (sensitive value)
+      + private_key_pem_pkcs8         = (sensitive value)
+      + public_key_fingerprint_md5    = (known after apply)
+      + public_key_fingerprint_sha256 = (known after apply)
+      + public_key_openssh            = (known after apply)
+      + public_key_pem                = (known after apply)
+      + rsa_bits                      = 4096
+    }
+
+  # module.acm.aws_acm_certificate.this[0] will be created
+  + resource "aws_acm_certificate" "this" {
+      + arn                       = (known after apply)
+      + domain_name               = "my-domain.com"
+      + domain_validation_options = [
+          + {
+              + domain_name           = "*.my-domain.com"
+              + resource_record_name  = (known after apply)
+              + resource_record_type  = (known after apply)
+              + resource_record_value = (known after apply)
+            },
+          + {
+              + domain_name           = "my-domain.com"
+              + resource_record_name  = (known after apply)
+              + resource_record_type  = (known after apply)
+              + resource_record_value = (known after apply)
+            },
+        ]
+      + id                        = (known after apply)
+      + key_algorithm             = (known after apply)
+      + not_after                 = (known after apply)
+      + not_before                = (known after apply)
+      + pending_renewal           = (known after apply)
+      + region                    = "us-west-2"
+      + renewal_eligibility       = (known after apply)
+      + renewal_summary           = (known after apply)
+      + status                    = (known after apply)
+      + subject_alternative_names = [
+          + "*.my-domain.com",
+          + "my-domain.com",
+        ]
+      + tags                      = {
+          + "Name" = "my-domain.com"
+        }
+      + tags_all                  = {
+          + "Name" = "my-domain.com"
+        }
+      + type                      = (known after apply)
+      + validation_emails         = (known after apply)
+      + validation_method         = "DNS"
+
+      + options {
+          + certificate_transparency_logging_preference = "ENABLED"
+          + export                                      = (known after apply)
+        }
+    }
+
+  # module.acm.aws_acm_certificate_validation.this[0] will be created
+  + resource "aws_acm_certificate_validation" "this" {
+      + certificate_arn         = (known after apply)
+      + id                      = (known after apply)
+      + region                  = "us-west-2"
+      + validation_record_fqdns = (known after apply)
+
+      + timeouts {}
+    }
+
+  # module.acm.aws_route53_record.validation[0] will be created
+  + resource "aws_route53_record" "validation" {
+      + allow_overwrite = true
+      + fqdn            = (known after apply)
+      + id              = (known after apply)
+      + name            = (known after apply)
+      + records         = (known after apply)
+      + ttl             = 60
+      + type            = (known after apply)
+      + zone_id         = (known after apply)
+    }
+
+  # module.app_1_alb.aws_lb.this[0] will be created
+  + resource "aws_lb" "this" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = true
+      + enable_deletion_protection                                   = true
+      + enable_http2                                                 = true
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = (known after apply)
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "app-1-alb"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + region                                                       = "us-west-2"
+      + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
+      + security_groups                                              = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags                                                         = {
+          + "Name" = "app-1"
+        }
+      + tags_all                                                     = {
+          + "Name" = "app-1"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + subnet_mapping (known after apply)
+    }
+
+  # module.app_1_alb.aws_lb_listener.this["ex-http-https-redirect"] will be created
+  + resource "aws_lb_listener" "this" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + region                                                                = "us-west-2"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags                                                                  = {
+          + "Name" = "app-1"
+        }
+      + tags_all                                                              = {
+          + "Name" = "app-1"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order = (known after apply)
+          + type  = "redirect"
+
+          + redirect {
+              + host        = "#{host}"
+              + path        = "/#{path}"
+              + port        = "443"
+              + protocol    = "HTTPS"
+              + query       = "#{query}"
+              + status_code = "HTTP_301"
+            }
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # module.app_1_alb.aws_lb_listener.this["ex-https"] will be created
+  + resource "aws_lb_listener" "this" {
+      + arn                                                                   = (known after apply)
+      + certificate_arn                                                       = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 443
+      + protocol                                                              = "HTTPS"
+      + region                                                                = "us-west-2"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = "ELBSecurityPolicy-TLS13-1-3-2021-06"
+      + tags                                                                  = {
+          + "Name" = "app-1"
+        }
+      + tags_all                                                              = {
+          + "Name" = "app-1"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # module.app_1_alb.aws_lb_target_group.this["app_1_asg"] will be created
+  + resource "aws_lb_target_group" "this" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "300"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = (known after apply)
+      + name_prefix                        = "app-1"
+      + port                               = 443
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTPS"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + region                             = "us-west-2"
+      + slow_start                         = 0
+      + tags                               = {
+          + "Name" = "app-1"
+        }
+      + tags_all                           = {
+          + "Name" = "app-1"
+        }
+      + target_type                        = "instance"
+      + vpc_id                             = (known after apply)
+
+      + health_check (known after apply)
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # module.app_1_alb.aws_security_group.this[0] will be created
+  + resource "aws_security_group" "this" {
+      + arn                    = (known after apply)
+      + description            = "Security group for app-1-alb application load balancer"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "app-1-alb-"
+      + owner_id               = (known after apply)
+      + region                 = "us-west-2"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "app-1"
+        }
+      + tags_all               = {
+          + "Name" = "app-1"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.app_1_alb.aws_vpc_security_group_egress_rule.this["all"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "this" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.1.0.0/16"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "us-west-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags                   = {
+          + "Name" = "app-1-alb-all"
+        }
+      + tags_all               = {
+          + "Name" = "app-1-alb-all"
+        }
+    }
+
+  # module.app_1_alb.aws_vpc_security_group_ingress_rule.this["all_http"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "this" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTP web traffic"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-west-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags                   = {
+          + "Name" = "app-1-alb-all_http"
+        }
+      + tags_all               = {
+          + "Name" = "app-1-alb-all_http"
+        }
+      + to_port                = 80
+    }
+
+  # module.app_1_alb.aws_vpc_security_group_ingress_rule.this["all_https"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "this" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTPS web traffic"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-west-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags                   = {
+          + "Name" = "app-1-alb-all_https"
+        }
+      + tags_all               = {
+          + "Name" = "app-1-alb-all_https"
+        }
+      + to_port                = 443
+    }
+
+  # module.app_1_asg.aws_autoscaling_group.this[0] will be created
+  + resource "aws_autoscaling_group" "this" {
+      + arn                              = (known after apply)
+      + availability_zones               = (known after apply)
+      + default_cooldown                 = (known after apply)
+      + desired_capacity                 = 2
+      + force_delete                     = false
+      + force_delete_warm_pool           = false
+      + health_check_grace_period        = 300
+      + health_check_type                = "EC2"
+      + id                               = (known after apply)
+      + ignore_failed_scaling_activities = false
+      + load_balancers                   = (known after apply)
+      + max_size                         = 6
+      + metrics_granularity              = "1Minute"
+      + min_size                         = 2
+      + name                             = (known after apply)
+      + name_prefix                      = "app-1-"
+      + predicted_capacity               = (known after apply)
+      + protect_from_scale_in            = false
+      + region                           = "us-west-2"
+      + service_linked_role_arn          = (known after apply)
+      + target_group_arns                = (known after apply)
+      + termination_policies             = []
+      + vpc_zone_identifier              = (known after apply)
+      + wait_for_capacity_timeout        = "0"
+      + warm_pool_size                   = (known after apply)
+
+      + availability_zone_distribution (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + launch_template {
+          + id      = (known after apply)
+          + name    = (known after apply)
+          + version = (known after apply)
+        }
+
+      + mixed_instances_policy (known after apply)
+
+      + tag {
+          + key                 = "Name"
+          + propagate_at_launch = true
+          + value               = "app-1"
+        }
+
+      + traffic_source (known after apply)
+    }
+
+  # module.app_1_asg.aws_autoscaling_traffic_source_attachment.this["app-1-alb"] will be created
+  + resource "aws_autoscaling_traffic_source_attachment" "this" {
+      + autoscaling_group_name = (known after apply)
+      + id                     = (known after apply)
+      + region                 = "us-west-2"
+
+      + traffic_source {
+          + identifier = (known after apply)
+          + type       = "elbv2"
+        }
+    }
+
+  # module.app_1_asg.aws_launch_template.this[0] will be created
+  + resource "aws_launch_template" "this" {
+      + arn                    = (known after apply)
+      + default_version        = (known after apply)
+      + id                     = (known after apply)
+      + image_id               = "ami-0794771afcf01a21f"
+      + instance_type          = "t2.micro"
+      + key_name               = "coalfire-challenge"
+      + latest_version         = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "app-1-"
+      + region                 = "us-west-2"
+      + tags_all               = (known after apply)
+      + user_data              = "IyEvYmluL2Jhc2gKIyBzb3VyY2U6IGh0dHBzOi8vYXdzLnBsYWluZW5nbGlzaC5pby9kZXBsb3lpbmctYS1hd3MtYXV0b3NjYWxpbmctZ3JvdXAtd2l0aC10ZXJyYWZvcm0tZjQ4N2I4NjU0NDRmCgojIEluc3RhbGwgQXBhY2hlIG9uIFVidW50dQpzdWRvIHl1bSBjaGVjay11cGRhdGUKc3VkbyB5dW0gLXkgdXBkYXRlCiMgYXBhY2hlIGluc3RhbGxhdGlvbiwgZW5hYmxpbmcgYW5kIHN0YXR1cyBjaGVjawpzdWRvIHl1bSAteSBpbnN0YWxsIGh0dHBkCnN1ZG8gc3lzdGVtY3RsIHN0YXJ0IGh0dHBkCnN1ZG8gc3lzdGVtY3RsIGVuYWJsZSBodHRwZApzdWRvIHN5c3RlbWN0bCBzdGF0dXMgaHR0cGQgfCBncmVwIEFjdGl2ZQojIGZpcmV3YWxsIGluc3RhbGxhdGlvbiwgc3RhcnQgYW5kIHN0YXR1cyBjaGVjawpzdWRvIHl1bSBpbnN0YWxsIGZpcmV3YWxsZApzdWRvIHN5c3RlbWN0bCBzdGFydCBmaXJld2FsbGQKc3VkbyBzeXN0ZW1jdGwgc3RhdHVzIGZpcmV3YWxsZCB8IGdyZXAgQWN0aXZlCiMgYWRkaW5nIGh0dHAgc2VydmljZXMKc3VkbyBmaXJld2FsbC1jbWQgLS1wZXJtYW5lbnQgLS1hZGQtc2VydmljZT1odHRwCiMgcmVsb2FkaW5nIHRoZSBmaXJld2FsbApzdWRvIGZpcmV3YWxsLWNtZCAtLXJlbG9hZAo="
+      + vpc_security_group_ids = (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = (known after apply)
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + monitoring {
+          + enabled = true
+        }
+    }
+
+  # module.app_1_sg.aws_security_group.this will be created
+  + resource "aws_security_group" "this" {
+      + arn                    = (known after apply)
+      + description            = "Managed by Terraform"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "app-1"
+      + owner_id               = (known after apply)
+      + region                 = "us-west-2"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-securitygroup"
+        }
+      + tags_all               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-securitygroup"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.app_1_sg.aws_vpc_security_group_egress_rule.this["allow_all_egress"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "this" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Allow all egress"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "us-west-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {}
+    }
+
+  # module.app_1_sg.aws_vpc_security_group_ingress_rule.this["allow_https"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "this" {
+      + arn                          = (known after apply)
+      + description                  = "Managed by Terraform"
+      + from_port                    = 443
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-west-2"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {}
+      + to_port                      = 443
+    }
+
+  # module.app_1_sg.aws_vpc_security_group_ingress_rule.this["allow_ssh"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "this" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.1.1.0/24"
+      + description            = "Managed by Terraform"
+      + from_port              = 22
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-west-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {}
+      + to_port                = 22
+    }
+
+  # module.management_instance.aws_instance.this[0] will be created
+  + resource "aws_instance" "this" {
+      + ami                                  = "ami-0794771afcf01a21f"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = false
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = false
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t2.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = "coalfire-challenge"
+      + monitoring                           = true
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-west-2"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "CNAME"         = "management"
+          + "Name"          = "management"
+          + "PatchGroup"    = "1"
+          + "backup_policy" = "aws-backup-minimum-compliance"
+        }
+      + tags_all                             = {
+          + "CNAME"         = "management"
+          + "Name"          = "management"
+          + "PatchGroup"    = "1"
+          + "backup_policy" = "aws-backup-minimum-compliance"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + volume_tags                          = {
+          + "Name"          = "management"
+          + "backup_policy" = "aws-backup-minimum-compliance"
+        }
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = "enabled"
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 10
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.vpc.aws_cloudwatch_log_group.this[0] will be created
+  + resource "aws_cloudwatch_log_group" "this" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = (known after apply)
+      + name_prefix                 = (known after apply)
+      + region                      = "us-west-2"
+      + retention_in_days           = 365
+      + skip_destroy                = false
+      + tags_all                    = (known after apply)
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_default_security_group.default will be created
+  + resource "aws_default_security_group" "default" {
+      + arn                    = (known after apply)
+      + description            = (known after apply)
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-west-2"
+      + revoke_rules_on_delete = false
+      + tags_all               = (known after apply)
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.vpc.aws_eip.nat[0] will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "us-west-2"
+      + tags                 = {
+          + "Name" = "-us-west-2a"
+        }
+      + tags_all             = {
+          + "Name" = "-us-west-2a"
+        }
+    }
+
+  # module.vpc.aws_eip.nat[1] will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "us-west-2"
+      + tags                 = {
+          + "Name" = "-us-west-2b"
+        }
+      + tags_all             = {
+          + "Name" = "-us-west-2b"
+        }
+    }
+
+  # module.vpc.aws_flow_log.this[0] will be created
+  + resource "aws_flow_log" "this" {
+      + arn                      = (known after apply)
+      + iam_role_arn             = (known after apply)
+      + id                       = (known after apply)
+      + log_destination          = (known after apply)
+      + log_destination_type     = "cloud-watch-logs"
+      + log_format               = (known after apply)
+      + max_aggregation_interval = 600
+      + region                   = "us-west-2"
+      + tags_all                 = (known after apply)
+      + traffic_type             = "ALL"
+      + vpc_id                   = (known after apply)
+    }
+
+  # module.vpc.aws_iam_policy.flowlogs_policy[0] will be created
+  + resource "aws_iam_policy" "flowlogs_policy" {
+      + arn              = (known after apply)
+      + attachment_count = (known after apply)
+      + description      = "Policy to allow vpc flow logs to forward logs to Cloudwatch"
+      + id               = (known after apply)
+      + name             = "-flowlogs-cloudwatch-policy"
+      + name_prefix      = (known after apply)
+      + path             = "/"
+      + policy           = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = [
+                          + "logs:PutLogEvents",
+                          + "logs:DescribeLogStreams",
+                          + "logs:DescribeLogGroups",
+                          + "logs:CreateLogStream",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "*"
+                      + Sid      = "AWSVPCFlowLogsPushToCloudWatch"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + policy_id        = (known after apply)
+      + tags_all         = (known after apply)
+    }
+
+  # module.vpc.aws_iam_role.flowlogs_role[0] will be created
+  + resource "aws_iam_role" "flowlogs_role" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "vpc-flow-logs.amazonaws.com"
+                        }
+                      + Sid       = "AWSVPCFlowLogsAssumeRole"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "-flowlogs-cloudwatch-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = (known after apply)
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.vpc.aws_iam_role_policy_attachment.flowlogs_policy[0] will be created
+  + resource "aws_iam_role_policy_attachment" "flowlogs_policy" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = "-flowlogs-cloudwatch-role"
+    }
+
+  # module.vpc.aws_internet_gateway.this[0] will be created
+  + resource "aws_internet_gateway" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "us-west-2"
+      + tags     = {
+          + "Name" = null
+        }
+      + tags_all = (known after apply)
+      + vpc_id   = (known after apply)
+    }
+
+  # module.vpc.aws_nat_gateway.this[0] will be created
+  + resource "aws_nat_gateway" "this" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + auto_provision_zones               = (known after apply)
+      + auto_scaling_ips                   = (known after apply)
+      + availability_mode                  = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + region                             = "us-west-2"
+      + regional_nat_gateway_address       = (known after apply)
+      + regional_nat_gateway_auto_mode     = (known after apply)
+      + route_table_id                     = (known after apply)
+      + secondary_allocation_ids           = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "Name" = "-us-west-2a"
+        }
+      + tags_all                           = {
+          + "Name" = "-us-west-2a"
+        }
+      + vpc_id                             = (known after apply)
+    }
+
+  # module.vpc.aws_nat_gateway.this[1] will be created
+  + resource "aws_nat_gateway" "this" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + auto_provision_zones               = (known after apply)
+      + auto_scaling_ips                   = (known after apply)
+      + availability_mode                  = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + region                             = "us-west-2"
+      + regional_nat_gateway_address       = (known after apply)
+      + regional_nat_gateway_auto_mode     = (known after apply)
+      + route_table_id                     = (known after apply)
+      + secondary_allocation_ids           = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "Name" = "-us-west-2b"
+        }
+      + tags_all                           = {
+          + "Name" = "-us-west-2b"
+        }
+      + vpc_id                             = (known after apply)
+    }
+
+  # module.vpc.aws_route.private_nat_gateway[0] will be created
+  + resource "aws_route" "private_nat_gateway" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + id                     = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + nat_gateway_id         = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-west-2"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+
+      + timeouts {
+          + create = "5m"
+        }
+    }
+
+  # module.vpc.aws_route.private_nat_gateway[1] will be created
+  + resource "aws_route" "private_nat_gateway" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + id                     = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + nat_gateway_id         = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-west-2"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+
+      + timeouts {
+          + create = "5m"
+        }
+    }
+
+  # module.vpc.aws_route.public_internet_gateway[0] will be created
+  + resource "aws_route" "public_internet_gateway" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + gateway_id             = (known after apply)
+      + id                     = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-west-2"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+
+      + timeouts {
+          + create = "5m"
+        }
+    }
+
+  # module.vpc.aws_route53_resolver_dnssec_config.vpc_resolver_dnssec will be created
+  + resource "aws_route53_resolver_dnssec_config" "vpc_resolver_dnssec" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + owner_id          = (known after apply)
+      + region            = "us-west-2"
+      + resource_id       = (known after apply)
+      + validation_status = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.private[0] will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-west-2"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "-private-us-west-2a-rtb"
+        }
+      + tags_all         = {
+          + "Name" = "-private-us-west-2a-rtb"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.private[1] will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-west-2"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "-private-us-west-2b-rtb"
+        }
+      + tags_all         = {
+          + "Name" = "-private-us-west-2b-rtb"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.public[0] will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-west-2"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "-public-us-west-2a-rtb"
+        }
+      + tags_all         = {
+          + "Name" = "-public-us-west-2a-rtb"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.private[0] will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + region         = "us-west-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.private[1] will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + region         = "us-west-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public[0] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "us-west-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.private[0] will be created
+  + resource "aws_subnet" "private" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-west-2b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.1.0.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-west-2"
+      + tags                                           = {
+          + "Name" = "-application-us-west-2b"
+        }
+      + tags_all                                       = {
+          + "Name" = "-application-us-west-2b"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.private[1] will be created
+  + resource "aws_subnet" "private" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-west-2b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.1.2.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-west-2"
+      + tags                                           = {
+          + "Name" = "-backend-us-west-2b"
+        }
+      + tags_all                                       = {
+          + "Name" = "-backend-us-west-2b"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public[0] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-west-2a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.1.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-west-2"
+      + tags                                           = {
+          + "Name" = "-management-us-west-2a"
+        }
+      + tags_all                                       = {
+          + "Name" = "-management-us-west-2a"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_vpc.this will be created
+  + resource "aws_vpc" "this" {
+      + arn                                  = (known after apply)
+      + assign_generated_ipv6_cidr_block     = false
+      + cidr_block                           = "10.1.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "us-west-2"
+      + tags                                 = {
+          + "Name" = "primary"
+        }
+      + tags_all                             = {
+          + "Name" = "primary"
+        }
+    }
+
+  # module.account-setup.module.backup_kms_key[0].aws_kms_alias.kms_key_alias will be created
+  + resource "aws_kms_alias" "kms_key_alias" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/coalfire-backup"
+      + name_prefix    = (known after apply)
+      + region         = "us-west-2"
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.account-setup.module.backup_kms_key[0].aws_kms_key.kms_key will be created
+  + resource "aws_kms_key" "kms_key" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "backup key for coalfire"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:root"
+                        }
+                      + Resource  = "*"
+                    },
+                  + {
+                      + Action    = [
+                          + "kms:ReEncrypt*",
+                          + "kms:GenerateDataKey*",
+                          + "kms:Encrypt",
+                          + "kms:DescribeKey",
+                          + "kms:Decrypt",
+                        ]
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "delivery.logs.amazonaws.com"
+                        }
+                      + Resource  = "*"
+                    },
+                  + {
+                      + Action    = [
+                          + "kms:ReEncrypt*",
+                          + "kms:GenerateDataKey*",
+                          + "kms:Encrypt",
+                          + "kms:DescribeKey",
+                          + "kms:Decrypt",
+                        ]
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "logs.us-west-2.amazonaws.com"
+                        }
+                      + Resource  = "*"
+                    },
+                  + {
+                      + Action    = "kms:GenerateDataKey*"
+                      + Condition = {
+                          + StringLike = {
+                              + "kms:EncryptionContext:aws:cloudtrail:arn" = "arn:aws:cloudtrail:*:649952650143:trail/*"
+                            }
+                        }
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "cloudtrail.amazonaws.com"
+                        }
+                      + Resource  = "*"
+                      + Sid       = "Enable CloudTrail Encrypt Permissions"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region                             = "us-west-2"
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+      + tags_all                           = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+    }
+
+  # module.account-setup.module.cloudwatch_kms_key[0].aws_kms_alias.kms_key_alias will be created
+  + resource "aws_kms_alias" "kms_key_alias" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/coalfire-cloudwatch"
+      + name_prefix    = (known after apply)
+      + region         = "us-west-2"
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.account-setup.module.cloudwatch_kms_key[0].aws_kms_key.kms_key will be created
+  + resource "aws_kms_key" "kms_key" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "cloudwatch key for coalfire"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:root"
+                        }
+                      + Resource  = "*"
+                    },
+                  + {
+                      + Action    = [
+                          + "kms:ReEncrypt*",
+                          + "kms:GenerateDataKey*",
+                          + "kms:Encrypt",
+                          + "kms:DescribeKey",
+                          + "kms:Decrypt",
+                        ]
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "delivery.logs.amazonaws.com"
+                        }
+                      + Resource  = "*"
+                    },
+                  + {
+                      + Action    = [
+                          + "kms:ReEncrypt*",
+                          + "kms:GenerateDataKey*",
+                          + "kms:Encrypt",
+                          + "kms:DescribeKey",
+                          + "kms:Decrypt",
+                        ]
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "logs.us-west-2.amazonaws.com"
+                        }
+                      + Resource  = "*"
+                    },
+                  + {
+                      + Action    = "kms:GenerateDataKey*"
+                      + Condition = {
+                          + StringLike = {
+                              + "kms:EncryptionContext:aws:cloudtrail:arn" = "arn:aws:cloudtrail:*:649952650143:trail/*"
+                            }
+                        }
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "cloudtrail.amazonaws.com"
+                        }
+                      + Resource  = "*"
+                      + Sid       = "Enable CloudTrail Encrypt Permissions"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region                             = "us-west-2"
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+      + tags_all                           = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+    }
+
+  # module.account-setup.module.config_kms_key[0].aws_kms_alias.kms_key_alias will be created
+  + resource "aws_kms_alias" "kms_key_alias" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/coalfire-config"
+      + name_prefix    = (known after apply)
+      + region         = "us-west-2"
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.account-setup.module.config_kms_key[0].aws_kms_key.kms_key will be created
+  + resource "aws_kms_key" "kms_key" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "config key for coalfire"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:root"
+                        }
+                      + Resource  = "*"
+                    },
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "config.amazonaws.com"
+                        }
+                      + Resource  = "*"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region                             = "us-west-2"
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+      + tags_all                           = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+    }
+
+  # module.account-setup.module.default_kms_key[0].aws_kms_alias.kms_key_alias will be created
+  + resource "aws_kms_alias" "kms_key_alias" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/coalfire-default-key-policy"
+      + name_prefix    = (known after apply)
+      + region         = "us-west-2"
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.account-setup.module.default_kms_key[0].aws_kms_key.kms_key will be created
+  + resource "aws_kms_key" "kms_key" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "default-key-policy key for coalfire"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:root"
+                        }
+                      + Resource  = "*"
+                      + Sid       = "Enable MGMT IAM User Permissions"
+                    },
+                  + {
+                      + Action    = [
+                          + "kms:GenerateDataKey",
+                          + "kms:Decrypt",
+                        ]
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "s3.amazonaws.com"
+                        }
+                      + Resource  = "*"
+                      + Sid       = "Allow SQS S3 KMS Key access"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region                             = "us-west-2"
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+      + tags_all                           = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+    }
+
+  # module.account-setup.module.ebs_kms_key[0].aws_kms_alias.kms_key_alias will be created
+  + resource "aws_kms_alias" "kms_key_alias" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/coalfire-ebs"
+      + name_prefix    = (known after apply)
+      + region         = "us-west-2"
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.account-setup.module.ebs_kms_key[0].aws_kms_key.kms_key will be created
+  + resource "aws_kms_key" "kms_key" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "ebs key for coalfire"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:root"
+                        }
+                      + Resource  = "*"
+                    },
+                  + {
+                      + Action    = [
+                          + "kms:ReEncrypt*",
+                          + "kms:GenerateDataKey*",
+                          + "kms:Encrypt",
+                          + "kms:DescribeKey",
+                          + "kms:Decrypt",
+                        ]
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
+                        }
+                      + Resource  = "*"
+                      + Sid       = "Allow service-linked role use of the customer managed key"
+                    },
+                  + {
+                      + Action    = "kms:CreateGrant"
+                      + Condition = {
+                          + Bool = {
+                              + "kms:GrantIsForAWSResource" = "true"
+                            }
+                        }
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
+                        }
+                      + Resource  = "*"
+                      + Sid       = "Allow attachment of persistent resources"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region                             = "us-west-2"
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+      + tags_all                           = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+    }
+
+  # module.account-setup.module.ecr_kms_key[0].aws_kms_alias.kms_key_alias will be created
+  + resource "aws_kms_alias" "kms_key_alias" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/coalfire-ecr"
+      + name_prefix    = (known after apply)
+      + region         = "us-west-2"
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.account-setup.module.ecr_kms_key[0].aws_kms_key.kms_key will be created
+  + resource "aws_kms_key" "kms_key" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "ecr key for coalfire"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:root"
+                        }
+                      + Resource  = "*"
+                    },
+                  + {
+                      + Action    = [
+                          + "kms:ReEncrypt*",
+                          + "kms:GenerateDataKey*",
+                          + "kms:Encrypt",
+                          + "kms:DescribeKey",
+                          + "kms:Decrypt",
+                        ]
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ecr.amazonaws.com"
+                        }
+                      + Resource  = "*"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region                             = "us-west-2"
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+      + tags_all                           = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+    }
+
+  # module.account-setup.module.lambda_kms_key[0].aws_kms_alias.kms_key_alias will be created
+  + resource "aws_kms_alias" "kms_key_alias" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/coalfire-lambda"
+      + name_prefix    = (known after apply)
+      + region         = "us-west-2"
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.account-setup.module.lambda_kms_key[0].aws_kms_key.kms_key will be created
+  + resource "aws_kms_key" "kms_key" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "lambda key for coalfire"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:root"
+                        }
+                      + Resource  = "*"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region                             = "us-west-2"
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+      + tags_all                           = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+    }
+
+  # module.account-setup.module.nfw_kms_key[0].aws_kms_alias.kms_key_alias will be created
+  + resource "aws_kms_alias" "kms_key_alias" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/coalfire-nfw"
+      + name_prefix    = (known after apply)
+      + region         = "us-west-2"
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.account-setup.module.nfw_kms_key[0].aws_kms_key.kms_key will be created
+  + resource "aws_kms_key" "kms_key" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "nfw key for coalfire"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:root"
+                        }
+                      + Resource  = "*"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region                             = "us-west-2"
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+      + tags_all                           = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+    }
+
+  # module.account-setup.module.rds_kms_key[0].aws_kms_alias.kms_key_alias will be created
+  + resource "aws_kms_alias" "kms_key_alias" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/coalfire-rds"
+      + name_prefix    = (known after apply)
+      + region         = "us-west-2"
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.account-setup.module.rds_kms_key[0].aws_kms_key.kms_key will be created
+  + resource "aws_kms_key" "kms_key" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "rds key for coalfire"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:root"
+                        }
+                      + Resource  = "*"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region                             = "us-west-2"
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+      + tags_all                           = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+    }
+
+  # module.account-setup.module.s3-accesslogs[0].aws_s3_bucket.s3_default[0] will be created
+  + resource "aws_s3_bucket" "s3_default" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "coalfire-us-west-2-s3-accesslogs"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-west-2"
+      + request_payer               = (known after apply)
+      + tags_all                    = (known after apply)
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.account-setup.module.s3-accesslogs[0].aws_s3_bucket_policy.s3_default[0] will be created
+  + resource "aws_s3_bucket_policy" "s3_default" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = (sensitive value)
+      + region = "us-west-2"
+    }
+
+  # module.account-setup.module.s3-accesslogs[0].aws_s3_bucket_server_side_encryption_configuration.bucket_server_side_encryption_configuration[0] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "bucket_server_side_encryption_configuration" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "AES256"
+            }
+        }
+    }
+
+  # module.account-setup.module.s3-accesslogs[0].aws_s3_bucket_versioning.bucket_versioning[0] will be created
+  + resource "aws_s3_bucket_versioning" "bucket_versioning" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.account-setup.module.s3-backups[0].aws_s3_bucket.s3_default[0] will be created
+  + resource "aws_s3_bucket" "s3_default" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "coalfire-us-west-2-backups"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-west-2"
+      + request_payer               = (known after apply)
+      + tags                        = {
+          + "backup_policy" = "aws-backup-minimum-compliance"
+        }
+      + tags_all                    = {
+          + "backup_policy" = "aws-backup-minimum-compliance"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.account-setup.module.s3-backups[0].aws_s3_bucket_logging.bucket_logging[0] will be created
+  + resource "aws_s3_bucket_logging" "bucket_logging" {
+      + bucket        = (known after apply)
+      + id            = (known after apply)
+      + region        = "us-west-2"
+      + target_bucket = (known after apply)
+      + target_prefix = "backups/"
+    }
+
+  # module.account-setup.module.s3-backups[0].aws_s3_bucket_server_side_encryption_configuration.bucket_server_side_encryption_configuration[0] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "bucket_server_side_encryption_configuration" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "aws:kms"
+            }
+        }
+    }
+
+  # module.account-setup.module.s3-backups[0].aws_s3_bucket_versioning.bucket_versioning[0] will be created
+  + resource "aws_s3_bucket_versioning" "bucket_versioning" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.account-setup.module.s3-config[0].aws_s3_bucket.s3_default[0] will be created
+  + resource "aws_s3_bucket" "s3_default" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "coalfire-us-west-2-config"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-west-2"
+      + request_payer               = (known after apply)
+      + tags                        = {
+          + "backup_policy" = "aws-backup-minimum-compliance"
+        }
+      + tags_all                    = {
+          + "backup_policy" = "aws-backup-minimum-compliance"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.account-setup.module.s3-config[0].aws_s3_bucket_logging.bucket_logging[0] will be created
+  + resource "aws_s3_bucket_logging" "bucket_logging" {
+      + bucket        = (known after apply)
+      + id            = (known after apply)
+      + region        = "us-west-2"
+      + target_bucket = (known after apply)
+      + target_prefix = "config/"
+    }
+
+  # module.account-setup.module.s3-config[0].aws_s3_bucket_server_side_encryption_configuration.bucket_server_side_encryption_configuration[0] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "bucket_server_side_encryption_configuration" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "aws:kms"
+            }
+        }
+    }
+
+  # module.account-setup.module.s3-config[0].aws_s3_bucket_versioning.bucket_versioning[0] will be created
+  + resource "aws_s3_bucket_versioning" "bucket_versioning" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.account-setup.module.s3-elb-accesslogs[0].aws_s3_bucket.s3_default[0] will be created
+  + resource "aws_s3_bucket" "s3_default" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "coalfire-us-west-2-elb-accesslogs"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-west-2"
+      + request_payer               = (known after apply)
+      + tags_all                    = (known after apply)
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.account-setup.module.s3-elb-accesslogs[0].aws_s3_bucket_logging.bucket_logging[0] will be created
+  + resource "aws_s3_bucket_logging" "bucket_logging" {
+      + bucket        = (known after apply)
+      + id            = (known after apply)
+      + region        = "us-west-2"
+      + target_bucket = (known after apply)
+      + target_prefix = "elb-accesslogs/"
+    }
+
+  # module.account-setup.module.s3-elb-accesslogs[0].aws_s3_bucket_policy.s3_default[0] will be created
+  + resource "aws_s3_bucket_policy" "s3_default" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = (sensitive value)
+      + region = "us-west-2"
+    }
+
+  # module.account-setup.module.s3-elb-accesslogs[0].aws_s3_bucket_server_side_encryption_configuration.bucket_server_side_encryption_configuration[0] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "bucket_server_side_encryption_configuration" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "AES256"
+            }
+        }
+    }
+
+  # module.account-setup.module.s3-elb-accesslogs[0].aws_s3_bucket_versioning.bucket_versioning[0] will be created
+  + resource "aws_s3_bucket_versioning" "bucket_versioning" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.account-setup.module.s3-fedrampdoc[0].aws_s3_bucket.s3_default[0] will be created
+  + resource "aws_s3_bucket" "s3_default" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "coalfire-us-west-2-fedrampdoc"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-west-2"
+      + request_payer               = (known after apply)
+      + tags                        = {
+          + "backup_policy" = "aws-backup-minimum-compliance"
+        }
+      + tags_all                    = {
+          + "backup_policy" = "aws-backup-minimum-compliance"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.account-setup.module.s3-fedrampdoc[0].aws_s3_bucket_logging.bucket_logging[0] will be created
+  + resource "aws_s3_bucket_logging" "bucket_logging" {
+      + bucket        = (known after apply)
+      + id            = (known after apply)
+      + region        = "us-west-2"
+      + target_bucket = (known after apply)
+      + target_prefix = "fedrampdoc/"
+    }
+
+  # module.account-setup.module.s3-fedrampdoc[0].aws_s3_bucket_server_side_encryption_configuration.bucket_server_side_encryption_configuration[0] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "bucket_server_side_encryption_configuration" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "aws:kms"
+            }
+        }
+    }
+
+  # module.account-setup.module.s3-fedrampdoc[0].aws_s3_bucket_versioning.bucket_versioning[0] will be created
+  + resource "aws_s3_bucket_versioning" "bucket_versioning" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.account-setup.module.s3-installs[0].aws_s3_bucket.s3_default[0] will be created
+  + resource "aws_s3_bucket" "s3_default" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "coalfire-us-west-2-installs"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-west-2"
+      + request_payer               = (known after apply)
+      + tags                        = {
+          + "backup_policy" = "aws-backup-minimum-compliance"
+        }
+      + tags_all                    = {
+          + "backup_policy" = "aws-backup-minimum-compliance"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.account-setup.module.s3-installs[0].aws_s3_bucket_logging.bucket_logging[0] will be created
+  + resource "aws_s3_bucket_logging" "bucket_logging" {
+      + bucket        = (known after apply)
+      + id            = (known after apply)
+      + region        = "us-west-2"
+      + target_bucket = (known after apply)
+      + target_prefix = "installs/"
+    }
+
+  # module.account-setup.module.s3-installs[0].aws_s3_bucket_server_side_encryption_configuration.bucket_server_side_encryption_configuration[0] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "bucket_server_side_encryption_configuration" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "aws:kms"
+            }
+        }
+    }
+
+  # module.account-setup.module.s3-installs[0].aws_s3_bucket_versioning.bucket_versioning[0] will be created
+  + resource "aws_s3_bucket_versioning" "bucket_versioning" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.account-setup.module.s3_config_conformance_pack[0].aws_s3_bucket.s3_default[0] will be created
+  + resource "aws_s3_bucket" "s3_default" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "awsconfigconforms-coalfire-us-west-2"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-west-2"
+      + request_payer               = (known after apply)
+      + tags                        = {
+          + "backup_policy" = "aws-backup-minimum-compliance"
+        }
+      + tags_all                    = {
+          + "backup_policy" = "aws-backup-minimum-compliance"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.account-setup.module.s3_config_conformance_pack[0].aws_s3_bucket_logging.bucket_logging[0] will be created
+  + resource "aws_s3_bucket_logging" "bucket_logging" {
+      + bucket        = (known after apply)
+      + id            = (known after apply)
+      + region        = "us-west-2"
+      + target_bucket = (known after apply)
+      + target_prefix = "config-conformance/"
+    }
+
+  # module.account-setup.module.s3_config_conformance_pack[0].aws_s3_bucket_server_side_encryption_configuration.bucket_server_side_encryption_configuration[0] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "bucket_server_side_encryption_configuration" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "aws:kms"
+            }
+        }
+    }
+
+  # module.account-setup.module.s3_config_conformance_pack[0].aws_s3_bucket_versioning.bucket_versioning[0] will be created
+  + resource "aws_s3_bucket_versioning" "bucket_versioning" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.account-setup.module.s3_kms_key[0].aws_kms_alias.kms_key_alias will be created
+  + resource "aws_kms_alias" "kms_key_alias" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/coalfire-s3"
+      + name_prefix    = (known after apply)
+      + region         = "us-west-2"
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.account-setup.module.s3_kms_key[0].aws_kms_key.kms_key will be created
+  + resource "aws_kms_key" "kms_key" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "s3 key for coalfire"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:root"
+                        }
+                      + Resource  = "*"
+                    },
+                  + {
+                      + Action    = [
+                          + "kms:ReEncrypt*",
+                          + "kms:GenerateDataKey*",
+                          + "kms:Encrypt",
+                          + "kms:DescribeKey",
+                          + "kms:Decrypt",
+                        ]
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "delivery.logs.amazonaws.com"
+                        }
+                      + Resource  = "*"
+                    },
+                  + {
+                      + Action    = [
+                          + "kms:ReEncrypt*",
+                          + "kms:GenerateDataKey*",
+                          + "kms:Encrypt",
+                          + "kms:DescribeKey",
+                          + "kms:Decrypt",
+                        ]
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "logs.us-west-2.amazonaws.com"
+                        }
+                      + Resource  = "*"
+                    },
+                  + {
+                      + Action    = "kms:GenerateDataKey*"
+                      + Condition = {
+                          + StringLike = {
+                              + "kms:EncryptionContext:aws:cloudtrail:arn" = "arn:aws:cloudtrail:*:649952650143:trail/*"
+                            }
+                        }
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "cloudtrail.amazonaws.com"
+                        }
+                      + Resource  = "*"
+                      + Sid       = "Enable CloudTrail Encrypt Permissions"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region                             = "us-west-2"
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+      + tags_all                           = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+    }
+
+  # module.account-setup.module.sm_kms_key[0].aws_kms_alias.kms_key_alias will be created
+  + resource "aws_kms_alias" "kms_key_alias" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/coalfire-sm"
+      + name_prefix    = (known after apply)
+      + region         = "us-west-2"
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.account-setup.module.sm_kms_key[0].aws_kms_key.kms_key will be created
+  + resource "aws_kms_key" "kms_key" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "sm key for coalfire"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:root"
+                        }
+                      + Resource  = "*"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region                             = "us-west-2"
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+      + tags_all                           = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+    }
+
+  # module.account-setup.module.sns_kms_key[0].aws_kms_alias.kms_key_alias will be created
+  + resource "aws_kms_alias" "kms_key_alias" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/coalfire-sns"
+      + name_prefix    = (known after apply)
+      + region         = "us-west-2"
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.account-setup.module.sns_kms_key[0].aws_kms_key.kms_key will be created
+  + resource "aws_kms_key" "kms_key" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "sns key for coalfire"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:root"
+                        }
+                      + Resource  = "*"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region                             = "us-west-2"
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+      + tags_all                           = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+    }
+
+  # module.account-setup.module.sqs_kms_key[0].aws_kms_alias.kms_key_alias will be created
+  + resource "aws_kms_alias" "kms_key_alias" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/coalfire-sqs"
+      + name_prefix    = (known after apply)
+      + region         = "us-west-2"
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.account-setup.module.sqs_kms_key[0].aws_kms_key.kms_key will be created
+  + resource "aws_kms_key" "kms_key" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "sqs key for coalfire"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::649952650143:root"
+                        }
+                      + Resource  = "*"
+                    },
+                  + {
+                      + Action    = [
+                          + "kms:GenerateDataKey",
+                          + "kms:Decrypt",
+                        ]
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "s3.amazonaws.com"
+                        }
+                      + Resource  = "*"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region                             = "us-west-2"
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+      + tags_all                           = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-kms"
+        }
+    }
+
+  # module.management_instance.module.security_group[0].aws_security_group.this will be created
+  + resource "aws_security_group" "this" {
+      + arn                    = (known after apply)
+      + description            = "Managed by Terraform"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "management-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-west-2"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-securitygroup"
+        }
+      + tags_all               = {
+          + "Managed-by" = "Terraform"
+          + "Module"     = "terraform-aws-securitygroup"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.management_instance.module.security_group[0].aws_vpc_security_group_egress_rule.this["allow_all_egress"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "this" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Allow all egress"
+      + from_port              = 0
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "us-west-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {}
+      + to_port                = 0
+    }
+
+  # module.management_instance.module.security_group[0].aws_vpc_security_group_ingress_rule.this["ssh"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "this" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "73.193.27.138/32"
+      + description            = "Allow SSH from 73.193.27.138"
+      + from_port              = 22
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-west-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {}
+      + to_port                = 22
+    }
+
+Plan: 112 to add, 0 to change, 0 to destroy.
+
+Warning: Deprecated attribute
+
+  on .terraform/modules/vpc/modules/vpc-endpoint/main.tf line 115, in resource "aws_vpc_endpoint" "this":
+ 115:     "com.amazonaws.${data.aws_region.current.name}.${each.key}" :
+
+The attribute "name" is deprecated. Refer to the provider documentation for details.
+
+(and one more similar warning elsewhere)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
