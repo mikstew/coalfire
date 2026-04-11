@@ -290,8 +290,8 @@ module "management_instance" {
             ip_protocol = "tcp"
             from_port   = "22"
             to_port     = "22"
-            cidr_ipv4   = "73.193.27.138/32"
-            description = "Allow SSH from 73.193.27.138"
+            cidr_ipv4   = "123.123.123.123/32"
+            description = "Allow SSH from local"
         }
     }
 
